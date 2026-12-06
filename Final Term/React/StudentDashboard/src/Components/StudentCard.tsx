@@ -1,10 +1,5 @@
-interface IStudent {
-  name: string;
-  id: string;
-  avatar: string;
-  gpa: number;
-  major: string;
-}
+import type IStudent from "../interfaces/student";
+import CourseTag from "./CourseTag";
 
 export default function StudentCard({
   name,
@@ -12,6 +7,7 @@ export default function StudentCard({
   avatar,
   gpa,
   major,
+  enrolledCourses,
 }: IStudent) {
   return (
     <>
@@ -24,6 +20,13 @@ export default function StudentCard({
         <p> Id : {id}</p>
         <p> GPA : {gpa}</p>
         <p> Major : {major}</p>
+
+        <div>
+          <h4> Enrolled Courses </h4>
+          {enrolledCourses.map((c, index) => (
+            <CourseTag key={index} courseName={c.courseName} color={c.color} />
+          ))}
+        </div>
       </div>
     </>
   );

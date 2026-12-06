@@ -1,7 +1,9 @@
-export default function CourseTag() {
+import type ICourse from "../interfaces/course";
+
+export default function CourseTag({ courseName, color }: ICourse) {
   return (
-    <>
-      <h1> Course Tag </h1>
-    </>
+    <span className="courseTag" style={{ backgroundColor: color }}>
+      {courseName}
+    </span>
   );
 }
